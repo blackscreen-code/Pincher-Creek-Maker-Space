@@ -4,19 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Make Space</title>
-<meta name="claude:search" content="A one-page website for a community makerspace. Visitors can see the workshop areas, opening hours and how to get in touch. It has a cutting-mat style header.">
+<meta name="claude:search" content="A one-page website for a community makerspace. Visitors can see the workshop areas, opening hours, sponsors and how to get in touch.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f7f9f8;--ink:#17211d;--mat:#1f5c4a;--line:#c9d6d0;--yellow:#ffc629;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111a17;--ink:#e8efec;--mat:#17483a;--line:#2c3f38}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#111a17;--ink:#e8efec;--mat:#17483a;--line:#2c3f38}
+:root{color-scheme:light;--bg:#fff;--ink:#17211d;--line:#c9d6d0;--yellow:#ffbb00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 "Bricolage Grotesque",system-ui,sans-serif}
-header{background-color:var(--mat);color:#fff;background-image:linear-gradient(#ffffff1f 1px,transparent 1px),linear-gradient(90deg,#ffffff1f 1px,transparent 1px);background-size:32px 32px}
+header{color:#fff;background:linear-gradient(#0008,#0008),url("./image/room1.avif") center/cover #fff}
 .w{max-width:56rem;margin:auto;padding:1.5rem}
 nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-nav a{color:#fff;margin-right:1rem}
+nav a{color:inherit;margin-right:1rem}
 h1{font-size:clamp(3rem,11vw,6.5rem);line-height:.95;margin:4rem 0 1rem;font-weight:800}
 .btn{display:inline-block;background:var(--yellow);color:#17211d;padding:.8rem 1.4rem;font-weight:800;text-decoration:none;border-radius:4px;margin-bottom:2.5rem}
 h2{font-size:2rem;margin:2rem 0 .5rem;font-weight:800}
@@ -25,6 +23,15 @@ dl{margin:0}
 dt{font-weight:800}dd{margin:0}
 a{color:inherit}
 a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+#sponsors{background:#fff;color:#17211d;padding:1.5rem 0 2.5rem;text-align:center}
+#sponsors h2{margin:0 0 1.5rem}
+.strip{display:flex;overflow:hidden}
+.strip ul{flex:0 0 100%;display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:2rem 4rem;margin:0;padding:0 2rem;list-style:none}
+.strip li{color:#666;font-weight:800;font-size:1.3rem;white-space:nowrap}
+.strip img{display:block;width:10rem;height:4rem;object-fit:contain;}
+.strip.go ul{flex:0 0 auto;min-width:100%;flex-wrap:nowrap;animation:slide 25s linear infinite}
+.strip:hover ul,.strip:focus-within ul{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-100%)}}
 </style>
 </head>
 <body>
@@ -34,6 +41,32 @@ a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 <p>A shared workspace with tools, room to work and people who’ll show you how.</p>
 <a class="btn" href="#visit">Plan your first visit</a>
 </div></header>
+<section id="sponsors">
+<h2>Thank you two our sponsors</h2>
+<div class="strip">
+<ul>
+<!-- sponsors:start -->
+<li><img src="./logos/Solarbotics-Logo-2-02-e1574192444565.png" alt="Solarbotics"></li>
+<li><img src="./logos/IFixit_logo.svg" alt="IFixit"></li>
+<li><img src="./logos/image.png" alt="SASCI"></li>
+<!-- sponsors:end -->
+</ul>
+</div>
+</section>
+<script>
+// Scrolls the logos, unless the visitor has asked for less motion
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const strip = document.querySelector('.strip');
+  const copy = strip.querySelector('ul').cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  copy.inert = true;
+  strip.append(copy);
+  strip.classList.add('go');
+  // More logos take longer, so the speed stays comfortable
+  const time = Math.max(25, copy.children.length * 5) + 's';
+  strip.querySelectorAll('ul').forEach(ul => ul.style.animationDuration = time);
+}
+</script>
 <main class="w">
 <section id="tools">
 <h2>What you can do here</h2>
